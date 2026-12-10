@@ -2,7 +2,7 @@
 # 🐞 Relatório de Bugs — E-commerce SauceDemo
 
 ## BUG-001: Imagens de produtos incorretas (exibindo foto de cachorro)
-* **Ambiente:** Windows 11 / Google Chrome (Última versão)
+* **Ambiente:** Windows 11 / Brave 1.101.63 (Versão oficial) 64 bits
 * **Perfil Utilizado:** `problem_user`
 * **Severidade:** Média | **Prioridade:** Alta
 * **Descrição:** Ao realizar login com o perfil `problem_user`, todas as imagens do catálogo são substituídas pela foto de um cachorro, não correspondendo aos produtos anunciados.
@@ -16,7 +16,7 @@
 ---
 
 ## BUG-002: Botão "Remove" não funciona na vitrine de produtos
-* **Ambiente:** Windows 11 / Google Chrome
+* **Ambiente:** Windows 11 / Brave 1.101.63 (Versão oficial) 64 bits
 * **Perfil Utilizado:** `problem_user`
 * **Severidade:** Alta | **Prioridade:** Alta
 * **Descrição:** Após adicionar um produto ao carrinho pela tela inicial, o botão muda para "Remove", porém ao clicar nele o item não é removido do carrinho.
@@ -29,7 +29,7 @@
 * **Evidência:** https://jam.dev/c/400e30f2-b31e-4ebf-b7ed-dbb3565ae46e
 
 ## BUG-003: Campo "Last Name" sobrescreve o campo "First Name" no Checkout
-* **Ambiente:** Windows 11 / Google Chrome
+* **Ambiente:** Windows 11 / Brave 1.101.63 (Versão oficial) 64 bits
 * **Perfil Utilizado:** `problem_user`
 * **Severidade:** Crítica (Bloqueante) | **Prioridade:** Alta
 * **Descrição:** Na etapa de informações do checkout, ao digitar qualquer caractere no campo *Last Name*, o texto é inserido dentro do campo *First Name* (substituindo o que estava lá), impedindo o usuário de avançar na compra.
@@ -45,7 +45,7 @@
 ---
 
 ## BUG-004: Sistema permite finalizar compra com o carrinho vazio
-* **Ambiente:** Windows 11 / Google Chrome
+* **Ambiente:** Windows 11 / Brave 1.101.63 (Versão oficial) 64 bits
 * **Perfil Utilizado:** `standard_user`
 * **Severidade:** Média | **Prioridade:** Média
 * **Descrição:** Mesmo utilizando o usuário padrão sem falhas simuladas, a aplicação permite que o cliente avance pelo fluxo de checkout e finalize um pedido com valor `$0.00` e zero itens no carrinho.
