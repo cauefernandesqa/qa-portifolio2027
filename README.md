@@ -39,7 +39,7 @@ Projetos focados em análise de requisitos, cobertura de cenários e reporte est
   * ✅ [Casos de Teste Detalhados](./01-testes-manuais/projeto-saucedemo/casos-de-teste.md)
   * 🐞 [Relatório de Bugs com Evidências](./01-testes-manuais/projeto-saucedemo/relatorio-de-bugs.md)
 
-* *[Projeto API REST — ServeRest]* **[Projeto API REST — ServeRest](./01-testes-manuais/projeto-api-rest/)**
+* **[Projeto API REST — ServeRest](./01-testes-manuais/projeto-api-rest/)**
   * 📄 [Plano de Testes](./01-testes-manuais/projeto-api-rest/docs/plano-de-testes.md)
   * 🥒 [Cenários em BDD](./01-testes-manuais/projeto-api-rest/features/)
   * ✅ [Casos de Teste](./01-testes-manuais/projeto-api-rest/docs/casos-de-teste.md)
