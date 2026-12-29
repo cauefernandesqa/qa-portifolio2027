@@ -1,6 +1,6 @@
 # Plano de Testes — API ServeRest
 
-**Autor:** Cauê Oliveira · **Versão:** 1.0 · **Data:** 28/12/2026
+**Autor:** Cauê Fernandes · **Versão:** 1.0 · **Data:** 28/12/2026
 
 ## 1. Objetivo
 Validar as regras de negócio, a autenticação, a autorização, o contrato e a integridade de estoque da API ServeRest.
