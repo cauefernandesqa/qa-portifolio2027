@@ -1,0 +1,726 @@
+{
+  "info": {
+    "name": "ServeRest - Testes de API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "CT01 - Cadastrar usuário administrador",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/usuarios",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"QA Teste\",\n  \"email\": \"admin_{{run}}@qa.com\",\n  \"password\": \"Senha@123\",\n  \"administrador\": \"true\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 201', () => pm.response.to.have.status(201));",
+              "pm.test('Mensagem esperada', () => pm.expect(pm.response.json().message).to.include('Cadastro realizado'));pm.collectionVariables.set('adminId', pm.response.json()._id);"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.collectionVariables.set('run', Date.now());"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CT02 - Cadastrar usuário comum",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/usuarios",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"QA Teste\",\n  \"email\": \"comum_{{run}}@qa.com\",\n  \"password\": \"Senha@123\",\n  \"administrador\": \"false\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 201', () => pm.response.to.have.status(201));",
+              "pm.test('Mensagem esperada', () => pm.expect(pm.response.json().message).to.include('Cadastro realizado'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CT03 - Impedir e-mail duplicado",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/usuarios",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"QA Teste\",\n  \"email\": \"admin_{{run}}@qa.com\",\n  \"password\": \"Senha@123\",\n  \"administrador\": \"true\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 400', () => pm.response.to.have.status(400));",
+              "pm.test('Mensagem esperada', () => pm.expect(pm.response.json().message).to.include('já está sendo usado'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CT04 - Validar campos obrigatórios",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/usuarios",
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 400', () => pm.response.to.have.status(400));",
+              "pm.test('Aponta os 4 campos', () => pm.expect(pm.response.json()).to.include.keys('nome','email','password','administrador'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CT05 - Recusar e-mail com formato inválido",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/usuarios",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"QA Teste\",\n  \"email\": \"email-invalido\",\n  \"password\": \"Senha@123\",\n  \"administrador\": \"true\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 400', () => pm.response.to.have.status(400));",
+              "pm.test('Erro em email', () => pm.expect(pm.response.json()).to.have.property('email'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CT06 - Login com credenciais válidas",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin_{{run}}@qa.com\",\n  \"password\": \"Senha@123\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "pm.test('Mensagem esperada', () => pm.expect(pm.response.json().message).to.include('Login realizado'));pm.collectionVariables.set('tokenAdmin', pm.response.json().authorization);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CT07 - Recusar senha incorreta",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin_{{run}}@qa.com\",\n  \"password\": \"errada\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 401', () => pm.response.to.have.status(401));",
+              "pm.test('Mensagem esperada', () => pm.expect(pm.response.json().message).to.include('inválidos'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CT08 - Login do usuário comum",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"comum_{{run}}@qa.com\",\n  \"password\": \"Senha@123\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set('tokenComum', pm.response.json().authorization);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CT09 - Cadastrar produto como administrador",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "{{tokenAdmin}}"
+          }
+        ],
+        "url": "{{base_url}}/produtos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Produto {{run}}\",\n  \"preco\": 150,\n  \"descricao\": \"Produto de teste\",\n  \"quantidade\": 10\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 201', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('produtoId', pm.response.json()._id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CT10 - Impedir cadastro sem token",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/produtos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"SemToken {{run}}\",\n  \"preco\": 150,\n  \"descricao\": \"Produto de teste\",\n  \"quantidade\": 10\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 401', () => pm.response.to.have.status(401));",
+              "pm.test('Mensagem esperada', () => pm.expect(pm.response.json().message).to.include('Token'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CT11 - Impedir cadastro por usuário comum",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "{{tokenComum}}"
+          }
+        ],
+        "url": "{{base_url}}/produtos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Comum {{run}}\",\n  \"preco\": 150,\n  \"descricao\": \"Produto de teste\",\n  \"quantidade\": 10\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 403', () => pm.response.to.have.status(403));",
+              "pm.test('Mensagem esperada', () => pm.expect(pm.response.json().message).to.include('administradores'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CT12 - Impedir nome de produto duplicado",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "{{tokenAdmin}}"
+          }
+        ],
+        "url": "{{base_url}}/produtos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Produto {{run}}\",\n  \"preco\": 150,\n  \"descricao\": \"Produto de teste\",\n  \"quantidade\": 10\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 400', () => pm.response.to.have.status(400));",
+              "pm.test('Mensagem esperada', () => pm.expect(pm.response.json().message).to.include('Já existe'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CT13 - Recusar preço negativo",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "{{tokenAdmin}}"
+          }
+        ],
+        "url": "{{base_url}}/produtos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Negativo {{run}}\",\n  \"preco\": -1,\n  \"descricao\": \"Produto de teste\",\n  \"quantidade\": 10\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 400', () => pm.response.to.have.status(400));",
+              "pm.test('Erro em preco', () => pm.expect(pm.response.json()).to.have.property('preco'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CT14 - Validar contrato da listagem",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/produtos"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "pm.test('Contrato', () => pm.response.to.have.jsonSchema({type:'object',required:['quantidade','produtos'],properties:{quantidade:{type:'integer'},produtos:{type:'array',items:{type:'object',required:['_id','nome','preco','descricao','quantidade'],properties:{preco:{type:'integer'},quantidade:{type:'integer'}}}}}}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CT15 - Criar carrinho",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "{{tokenAdmin}}"
+          }
+        ],
+        "url": "{{base_url}}/carrinhos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"produtos\": [\n    {\n      \"idProduto\": \"{{produtoId}}\",\n      \"quantidade\": 2\n    }\n  ]\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 201', () => pm.response.to.have.status(201));",
+              "pm.test('Mensagem esperada', () => pm.expect(pm.response.json().message).to.include('Cadastro realizado'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CT16 - Baixar estoque após criar carrinho",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/produtos/{{produtoId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "pm.test('Estoque 8', () => pm.expect(pm.response.json().quantidade).to.eql(8));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CT17 - Impedir segundo carrinho",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "{{tokenAdmin}}"
+          }
+        ],
+        "url": "{{base_url}}/carrinhos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"produtos\": [\n    {\n      \"idProduto\": \"{{produtoId}}\",\n      \"quantidade\": 1\n    }\n  ]\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 400', () => pm.response.to.have.status(400));",
+              "pm.test('Mensagem esperada', () => pm.expect(pm.response.json().message).to.include('mais de 1 carrinho'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CT18 - Impedir excluir produto em carrinho",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "{{tokenAdmin}}"
+          }
+        ],
+        "url": "{{base_url}}/produtos/{{produtoId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 400', () => pm.response.to.have.status(400));",
+              "pm.test('Mensagem esperada', () => pm.expect(pm.response.json().message).to.include('carrinho'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CT19 - Cancelar compra",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "{{tokenAdmin}}"
+          }
+        ],
+        "url": "{{base_url}}/carrinhos/cancelar-compra"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "pm.test('Mensagem esperada', () => pm.expect(pm.response.json().message).to.include('excluído'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CT20 - Repor estoque após cancelamento",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/produtos/{{produtoId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "pm.test('Estoque 10', () => pm.expect(pm.response.json().quantidade).to.eql(10));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CT21 - Impedir e-mail duplicado com maiúsculas",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/usuarios",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"QA Teste\",\n  \"email\": \"ADMIN_{{run}}@QA.COM\",\n  \"password\": \"Senha@123\",\n  \"administrador\": \"true\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 400', () => pm.response.to.have.status(400));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CT22 - Recusar nome e senha só com espaços",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/usuarios",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"   \",\n  \"email\": \"espacos_{{run}}@qa.com\",\n  \"password\": \"   \",\n  \"administrador\": \"true\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 400', () => pm.response.to.have.status(400));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CT23 - Não expor senha na consulta",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/usuarios?email=admin_{{run}}@qa.com"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "pm.test('Sem campo password', () => pm.expect(pm.response.json().usuarios[0]).to.not.have.property('password'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CT24 - Impedir exclusão sem autenticação",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/usuarios/{{alvoId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 401', () => pm.response.to.have.status(401));",
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.sendRequest({url: pm.variables.get('base_url') + '/usuarios', method: 'POST', header: {'Content-Type':'application/json'}, body: {mode:'raw', raw: JSON.stringify({nome:'Alvo', email:'alvo_' + Date.now() + '@qa.com', password:'Senha@123', administrador:'false'})}}, (e, res) => pm.collectionVariables.set('alvoId', res.json()._id));"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "run",
+      "value": ""
+    },
+    {
+      "key": "tokenAdmin",
+      "value": ""
+    },
+    {
+      "key": "tokenComum",
+      "value": ""
+    },
+    {
+      "key": "produtoId",
+      "value": ""
+    },
+    {
+      "key": "adminId",
+      "value": ""
+    },
+    {
+      "key": "alvoId",
+      "value": ""
+    }
+  ]
+}

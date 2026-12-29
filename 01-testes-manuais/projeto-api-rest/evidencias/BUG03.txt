@@ -1,0 +1,18 @@
+GET http://localhost:3000/usuarios?email=admin_1798503521378@qa.com
+
+--- RESPOSTA: HTTP 200 ---
+{
+    "quantidade": 1,
+    "usuarios": [
+        {
+            "nome": "QA Teste",
+            "email": "admin_1798503521378@qa.com",
+            "password": "Senha@123",
+            "administrador": "true",
+            "_id": "qzmYaZOKFuvfezR0"
+        }
+    ]
+}
+
+--- ASSERÇÕES QUE FALHARAM ---
+expected { nome: 'QA Teste', …(4) } to not have property 'password'

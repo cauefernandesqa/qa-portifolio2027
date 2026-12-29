@@ -1,0 +1,161 @@
+newman
+
+ServeRest - Testes de API
+
+→ CT01 - Cadastrar usuário administrador
+  POST http://localhost:3000/usuarios [201 Created, 700B, 48ms]
+  ✓  Status 201
+  ✓  Mensagem esperada
+
+→ CT02 - Cadastrar usuário comum
+  POST http://localhost:3000/usuarios [201 Created, 700B, 5ms]
+  ✓  Status 201
+  ✓  Mensagem esperada
+
+→ CT03 - Impedir e-mail duplicado
+  POST http://localhost:3000/usuarios [400 Bad Request, 679B, 4ms]
+  ✓  Status 400
+  ✓  Mensagem esperada
+
+→ CT04 - Validar campos obrigatórios
+  POST http://localhost:3000/usuarios [400 Bad Request, 797B, 5ms]
+  ✓  Status 400
+  ✓  Aponta os 4 campos
+
+→ CT05 - Recusar e-mail com formato inválido
+  POST http://localhost:3000/usuarios [400 Bad Request, 672B, 4ms]
+  ✓  Status 400
+  ✓  Erro em email
+
+→ CT06 - Login com credenciais válidas
+  POST http://localhost:3000/login [200 OK, 902B, 6ms]
+  ✓  Status 200
+  ✓  Mensagem esperada
+
+→ CT07 - Recusar senha incorreta
+  POST http://localhost:3000/login [401 Unauthorized, 675B, 4ms]
+  ✓  Status 401
+  ✓  Mensagem esperada
+
+→ CT08 - Login do usuário comum
+  POST http://localhost:3000/login [200 OK, 902B, 4ms]
+  ✓  Status 200
+
+→ CT09 - Cadastrar produto como administrador
+  POST http://localhost:3000/produtos [201 Created, 721B, 6ms]
+  ✓  Status 201
+
+→ CT10 - Impedir cadastro sem token
+  POST http://localhost:3000/produtos [401 Unauthorized, 765B, 5ms]
+  ✓  Status 401
+  ✓  Mensagem esperada
+
+→ CT11 - Impedir cadastro por usuário comum
+  POST http://localhost:3000/produtos [403 Forbidden, 710B, 5ms]
+  ✓  Status 403
+  ✓  Mensagem esperada
+
+→ CT12 - Impedir nome de produto duplicado
+  POST http://localhost:3000/produtos [400 Bad Request, 700B, 3ms]
+  ✓  Status 400
+  ✓  Mensagem esperada
+
+→ CT13 - Recusar preço negativo
+  POST http://localhost:3000/produtos [400 Bad Request, 696B, 3ms]
+  ✓  Status 400
+  ✓  Erro em preco
+
+→ CT14 - Validar contrato da listagem
+  GET http://localhost:3000/produtos [200 OK, 1.6kB, 3ms]
+  ✓  Status 200
+  ✓  Contrato
+
+→ CT15 - Criar carrinho
+  POST http://localhost:3000/carrinhos [201 Created, 881B, 6ms]
+  ✓  Status 201
+  ✓  Mensagem esperada
+
+→ CT16 - Baixar estoque após criar carrinho
+  GET http://localhost:3000/produtos/r51jtTKgDJ7lnlE8 [200 OK, 759B, 3ms]
+  ✓  Status 200
+  ✓  Estoque 8
+
+→ CT17 - Impedir segundo carrinho
+  POST http://localhost:3000/carrinhos [400 Bad Request, 888B, 3ms]
+  ✓  Status 400
+  ✓  Mensagem esperada
+
+→ CT18 - Impedir excluir produto em carrinho
+  DELETE http://localhost:3000/produtos/r51jtTKgDJ7lnlE8 [400 Bad Request, 783B, 3ms]
+  ✓  Status 400
+  ✓  Mensagem esperada
+
+→ CT19 - Cancelar compra
+  DELETE http://localhost:3000/carrinhos/cancelar-compra [200 OK, 697B, 6ms]
+  ✓  Status 200
+  ✓  Mensagem esperada
+
+→ CT20 - Repor estoque após cancelamento
+  GET http://localhost:3000/produtos/r51jtTKgDJ7lnlE8 [200 OK, 760B, 4ms]
+  ✓  Status 200
+  ✓  Estoque 10
+
+→ CT21 - Impedir e-mail duplicado com maiúsculas
+  POST http://localhost:3000/usuarios [201 Created, 700B, 3ms]
+  1. Status 400
+
+→ CT22 - Recusar nome e senha só com espaços
+  POST http://localhost:3000/usuarios [201 Created, 700B, 3ms]
+  2. Status 400
+
+→ CT23 - Não expor senha na consulta
+  GET http://localhost:3000/usuarios?email=admin_1798503521378@qa.com [200 OK, 876B, 3ms]
+  ✓  Status 200
+  3. Sem campo password
+
+→ CT24 - Impedir exclusão sem autenticação
+  POST http://localhost:3000/usuarios [201 Created, 700B, 4ms]
+  DELETE http://localhost:3000/usuarios/IPZkjRPQ7gMORps6 [200 OK, 664B, 18ms]
+  4. Status 401
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │              25 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │              24 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │               2 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │              43 │               4 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 666ms                                   │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 3.62kB (approx)                        │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 6ms [min: 3ms, max: 48ms, s.d.: 8ms] │
+└─────────────────────────────────────────────────────────────┘
+
+  #  failure         detail                                                              
+                                                                                         
+ 1.  AssertionError  Status 400                                                          
+                     expected response to have status code 400 but got 201               
+                     at assertion:0 in test-script                                       
+                     inside "CT21 - Impedir e-mail duplicado com maiúsculas"             
+                                                                                         
+ 2.  AssertionError  Status 400                                                          
+                     expected response to have status code 400 but got 201               
+                     at assertion:0 in test-script                                       
+                     inside "CT22 - Recusar nome e senha só com espaços"                 
+                                                                                         
+ 3.  AssertionError  Sem campo password                                                  
+                     expected { nome: 'QA Teste', …(4) } to not have property 'password' 
+                     at assertion:1 in test-script                                       
+                     inside "CT23 - Não expor senha na consulta"                         
+                                                                                         
+ 4.  AssertionError  Status 401                                                          
+                     expected response to have status code 401 but got 200               
+                     at assertion:0 in test-script                                       
+                     inside "CT24 - Impedir exclusão sem autenticação"                   

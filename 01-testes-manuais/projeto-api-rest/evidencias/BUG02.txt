@@ -1,0 +1,17 @@
+POST http://localhost:3000/usuarios
+
+{
+  "nome": "   ",
+  "email": "espacos_1798503521378@qa.com",
+  "password": "   ",
+  "administrador": "true"
+}
+
+--- RESPOSTA: HTTP 201 ---
+{
+    "message": "Cadastro realizado com sucesso",
+    "_id": "uVNoTqQI3I7RtRuz"
+}
+
+--- ASSERÇÕES QUE FALHARAM ---
+expected response to have status code 400 but got 201

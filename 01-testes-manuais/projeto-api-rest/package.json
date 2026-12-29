@@ -1,0 +1,12 @@
+{
+  "name": "serverest-api-tests",
+  "private": true,
+  "scripts": {
+    "api": "serverest",
+    "test": "newman run postman/serverest.postman_collection.json -e postman/local.postman_environment.json"
+  },
+  "devDependencies": {
+    "serverest": "3.8.0",
+    "newman": "^6.2.1"
+  }
+}

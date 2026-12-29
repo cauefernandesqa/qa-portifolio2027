@@ -1,0 +1,9 @@
+DELETE http://localhost:3000/usuarios/IPZkjRPQ7gMORps6
+
+--- RESPOSTA: HTTP 200 ---
+{
+    "message": "Registro excluído com sucesso"
+}
+
+--- ASSERÇÕES QUE FALHARAM ---
+expected response to have status code 401 but got 200

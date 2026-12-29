@@ -1,0 +1,17 @@
+POST http://localhost:3000/usuarios
+
+{
+  "nome": "QA Teste",
+  "email": "ADMIN_1798503521378@QA.COM",
+  "password": "Senha@123",
+  "administrador": "true"
+}
+
+--- RESPOSTA: HTTP 201 ---
+{
+    "message": "Cadastro realizado com sucesso",
+    "_id": "8IfqoqLGsiWDceEn"
+}
+
+--- ASSERÇÕES QUE FALHARAM ---
+expected response to have status code 400 but got 201
